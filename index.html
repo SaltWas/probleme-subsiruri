@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAC Informatica - Probleme Subșiruri</title>
+    <meta name="description"
+        content="Colecție de probleme de informatică pentru pregătirea BACALAUREATULUI, focusate pe algoritmi de subșiruri.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="container header-content">
+            <div class="logo">
+                <i data-lucide="code-2" class="logo-icon"></i>
+                <h1>Info<span class="gradient-text">Bac</span></h1>
+            </div>
+            <nav>
+                <a href="#hero" class="active">Acasă</a>
+                <a href="#problems">Probleme</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <span class="badge">Tema: Pregătire Bacalaureat</span>
+                <h2 class="hero-title">Algoritmi de <br><span class="gradient-text">Subșiruri</span></h2>
+                <p class="hero-description">
+                    O colecție esențială de 10 probleme pentru stăpânirea algoritmilor de subșiruri (secvențe de termeni
+                    consecutivi).
+                    Optimizare de timp și memorie pentru nota 10.
+                </p>
+                <a href="#problems" class="btn-primary">Vezi Problemele <i data-lucide="arrow-down"></i></a>
+            </div>
+        </section>
+
+        <section id="problems" class="problems-section">
+            <div class="container">
+                <div class="section-header">
+                    <h3>Lista de Probleme</h3>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="grid-container">
+                    <!-- Problema 1 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#01</span>
+                            <h4>Subșir cu Sumă Maximă</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr, [-10⁴, 10⁴])</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se afișeze suma maximă care se poate obține adunând elementele unui subșir
+                                format din termeni consecutivi.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Sumă Maximă</span>
+                            <span class="tag">Eficient</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 2 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#02</span>
+                            <h4>Lungime Maximă Subșir Crescător</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi strict
+                                crescători.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Lungime</span>
+                            <span class="tag">Strict Crescător</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 3 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#03</span>
+                            <h4>Valori Pare Consecutive</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ naturale)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi care sunt
+                                numere pare.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Paritate</span>
+                            <span class="tag">Lungime</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 4 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#04</span>
+                            <h4>Subșiruri cu Sumă Zero</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁵ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine câte subșiruri formate din termeni consecutivi au suma egală cu
+                                0.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Contorizare</span>
+                            <span class="tag">Sumă 0</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 5 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#05</span>
+                            <h4>Produs Pozitiv Maxim</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nenule)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi pentru care
+                                produsul numerelor este pozitiv.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Produs</span>
+                            <span class="tag">Semne</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 6 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#06</span>
+                            <h4>Pare și Impare Egale</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ naturale)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi care
+                                conține același număr de valori pare și impare.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Echilibru</span>
+                            <span class="tag">Lungime</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 7 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#07</span>
+                            <h4>Valori Negative Consecutive</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi formați
+                                doar din valori negative.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Negative</span>
+                            <span class="tag">Lungime</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 8 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#08</span>
+                            <h4>Diferență Absolută Maximă</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine valoarea maximă a diferenței absolute dintre primul și ultimul
+                                element al unui subșir de termeni consecutivi.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Min/Max</span>
+                            <span class="tag">Diferență</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 9 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#09</span>
+                            <h4>Subșiruri Strict Descrescătoare</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine câte subșiruri de lungime cel puțin 2 sunt strict
+                                descrescătoare.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Contorizare</span>
+                            <span class="tag">Descrescător</span>
+                        </div>
+                    </article>
+
+                    <!-- Problema 10 -->
+                    <article class="problem-card glass-card fade-in">
+                        <div class="card-header">
+                            <span class="problem-number">#10</span>
+                            <h4>Subșir cu Sumă Minimă</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-group">
+                                <span class="label">Fișier:</span>
+                                <span class="value">bac.txt (≤ 10⁶ nr)</span>
+                            </div>
+                            <p class="requirement">
+                                Se cere să se determine suma minimă care se poate obține adunând elementele unui subșir
+                                de termeni consecutivi.
+                            </p>
+                        </div>
+                        <div class="card-footer">
+                            <span class="tag">Minim</span>
+                            <span class="tag">Sumă</span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="container footer-content">
+            <p>&copy; 2026 InfoBac Prep. <br>Ba Cornele hai ca avem de tras glet</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
