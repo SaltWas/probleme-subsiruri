@@ -27,10 +27,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            
+
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            
+
             const rotateX = ((y - centerY) / centerY) * -5; // Max 5deg rotation
             const rotateY = ((x - centerX) / centerX) * 5;
 
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', () => {
         let current = '';
-        
+
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
@@ -63,5 +63,75 @@ document.addEventListener('DOMContentLoaded', () => {
                 link.classList.add('active');
             }
         });
+    });
+
+    // 4. Modal Logic
+    const modal = document.getElementById('code-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalCode = document.getElementById('modal-code');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const solutionButtons = document.querySelectorAll('.toggle-solution');
+
+    function openModal(title, code) {
+        modalTitle.textContent = title;
+        modalCode.textContent = code;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    solutionButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Stop propagation to prevent card tilt issues if necessary, 
+            // though 3D tilt is on mousemove not click, so it should be fine.
+            e.stopPropagation();
+
+            const card = btn.closest('.problem-card');
+            const title = card.querySelector('h4').textContent;
+            const template = card.querySelector('.solution-template');
+
+            if (template) {
+                // Get content from template
+                const code = template.innerHTML.trim(); // .innerHTML for template usually works, or .content.textContent
+                // Since <template> content is DocumentFragment, getting innerHTML of template element itself
+                // gives the HTML string inside.
+                // However, <template>.innerHTML returns escaped HTML entities if not careful. 
+                // Better: template.content.textContent if it's text.
+                // But browsers parse <template> content. 
+                // Let's rely on innerHTML of the template tag itself if we use a non-standard script tag or simple div.
+                // Standard <template> tag usage:
+
+                // If using <template>:
+                // const clone = template.content.cloneNode(true);
+                // But we want the text. 
+                // Let's actually use <script type="text/plain"> as the container in HTML.
+                // It's safer for preserving raw code including angle brackets without escaping issues if we are careful.
+                // Or just a hidden div.
+
+                openModal(title, code);
+            }
+        });
+    });
+
+    closeModalBtn.addEventListener('click', closeModal);
+
+    // Close on click outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+            closeModal();
+        }
     });
 });

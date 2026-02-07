@@ -71,11 +71,48 @@
                                 Se cere să se afișeze suma maximă care se poate obține adunând elementele unui subșir
                                 format din termeni consecutivi.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 -5 4 3 -1 2 -10</p>
+                                    <p><strong>Output:</strong> 8</p>
+                                    <p class="explanation">Subșirul maxim este 4 3 -1 2 (suma: 8).</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Sumă Maximă</span>
                             <span class="tag">Eficient</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    long long suma = 0;
+    long long maxim = -1000000000000LL;
+
+    while (f >> x) {
+        suma = suma + x;
+
+        if (suma > maxim)
+            maxim = suma;
+
+        if (suma < 0)
+            suma = 0;
+    }
+
+    cout << maxim;
+    return 0;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 2 -->
@@ -93,11 +130,52 @@
                                 Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi strict
                                 crescători.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 5 1 2 4 3 6</p>
+                                    <p><strong>Output:</strong> 3</p>
+                                    <p class="explanation">Cel mai lung subșir crescător este 1 2 4.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Lungime</span>
                             <span class="tag">Strict Crescător</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x, prev;
+    int lung = 1;
+    int maxim = 1;
+
+    if (!(f >> prev)) return 0;
+
+    while (f >> x) {
+
+        if (x > prev)
+            lung++;
+        else
+            lung = 1;
+
+        if (lung > maxim)
+            maxim = lung;
+
+        prev = x;
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 3 -->
@@ -115,11 +193,48 @@
                                 Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi care sunt
                                 numere pare.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 1 2 4 6 5 8</p>
+                                    <p><strong>Output:</strong> 3</p>
+                                    <p class="explanation">Subșirul 2 4 6 are lungimea 3.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Paritate</span>
                             <span class="tag">Lungime</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    int lung = 0;
+    int maxim = 0;
+
+    while (f >> x) {
+
+        if (x % 2 == 0)
+            lung++;
+        else
+            lung = 0;
+
+        if (lung > maxim)
+            maxim = lung;
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 4 -->
@@ -137,11 +252,44 @@
                                 Se cere să se determine câte subșiruri formate din termeni consecutivi au suma egală cu
                                 0.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 -2 3 -3 1</p>
+                                    <p><strong>Output:</strong> 2</p>
+                                    <p class="explanation">Prefixele cu suma 0 sunt: 2 -2 și 2 -2 3 -3.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Contorizare</span>
                             <span class="tag">Sumă 0</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    long long suma = 0;
+    int nr = 0;
+
+    while (f >> x) {
+        suma = suma + x;
+
+        if (suma == 0)
+            nr++;
+    }
+
+    cout << nr;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 5 -->
@@ -159,11 +307,64 @@
                                 Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi pentru care
                                 produsul numerelor este pozitiv.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> -2 3 -4 -5 6</p>
+                                    <p><strong>Output:</strong> 3</p>
+                                    <p class="explanation">3 -4 -5 are produs pozitiv (60) și lungime 3.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Produs</span>
                             <span class="tag">Semne</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    int poz = 0;
+    int neg = 0;
+    int maxim = 0;
+
+    while (f >> x) {
+
+        if (x == 0) {
+            poz = 0;
+            neg = 0;
+        }
+        else if (x > 0) {
+            poz = poz + 1;
+            if (neg > 0)
+                neg = neg + 1;
+        }
+        else {
+            int aux = poz;
+
+            if (neg > 0)
+                poz = neg + 1;
+            else
+                poz = 0;
+
+            neg = aux + 1;
+        }
+
+        if (poz > maxim)
+            maxim = poz;
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 6 -->
@@ -181,11 +382,56 @@
                                 Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi care
                                 conține același număr de valori pare și impare.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 3 2 3 6</p>
+                                    <p><strong>Output:</strong> 4</p>
+                                    <p class="explanation">2 3 2 3 are 2 pare și 2 impare. Lungime 4.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Echilibru</span>
                             <span class="tag">Lungime</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    int pare = 0;
+    int impare = 0;
+    int maxim = 0;
+
+    while (f >> x) {
+
+        if (x % 2 == 0)
+            pare++;
+        else
+            impare++;
+
+        if (pare == impare) {
+            if (pare + impare > maxim)
+                maxim = pare + impare;
+        }
+
+        if (pare > impare + maxim || impare > pare + maxim) {
+            pare = 0;
+            impare = 0;
+        }
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 7 -->
@@ -203,11 +449,48 @@
                                 Se cere să se determine lungimea maximă a unui subșir de termeni consecutivi formați
                                 doar din valori negative.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 -3 -5 -1 4</p>
+                                    <p><strong>Output:</strong> 3</p>
+                                    <p class="explanation">-3 -5 -1 sunt 3 valori negative consecutive.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Negative</span>
                             <span class="tag">Lungime</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    int lung = 0;
+    int maxim = 0;
+
+    while (f >> x) {
+
+        if (x < 0)
+            lung++;
+        else
+            lung = 0;
+
+        if (lung > maxim)
+            maxim = lung;
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 8 -->
@@ -225,11 +508,49 @@
                                 Se cere să se determine valoarea maximă a diferenței absolute dintre primul și ultimul
                                 element al unui subșir de termeni consecutivi.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 10 5</p>
+                                    <p><strong>Output:</strong> 8</p>
+                                    <p class="explanation">Diferența maximă între vecini: |10 - 2| = 8.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Min/Max</span>
                             <span class="tag">Diferență</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x, prev;
+    long long maxim = 0;
+
+    if (!(f >> prev)) return 0;
+
+    while (f >> x) {
+
+        long long dif = x - prev;
+        if (dif < 0) dif = -dif;
+
+        if (dif > maxim)
+            maxim = dif;
+
+        prev = x;
+    }
+
+    cout << maxim;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 9 -->
@@ -247,11 +568,55 @@
                                 Se cere să se determine câte subșiruri de lungime cel puțin 2 sunt strict
                                 descrescătoare.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 5 4 3 1</p>
+                                    <p><strong>Output:</strong> 6</p>
+                                    <p class="explanation">Subșirurile sunt: 5 4, 4 3, 3 1, 5 4 3, 4 3 1, 5 4 3 1.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Contorizare</span>
                             <span class="tag">Descrescător</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long prev, x;
+    long long nr = 0;
+    int lung = 1;
+
+    if (!(f >> prev)) return 0;
+
+    while (f >> x) {
+
+        if (x < prev)
+            lung++;
+        else {
+            if (lung >= 2)
+                nr = nr + (long long)(lung - 1) * lung / 2;
+            lung = 1;
+        }
+
+        prev = x;
+    }
+
+    if (lung >= 2)
+        nr = nr + (long long)(lung - 1) * lung / 2;
+
+    cout << nr;
+}
+                        </script>
                     </article>
 
                     <!-- Problema 10 -->
@@ -269,11 +634,48 @@
                                 Se cere să se determine suma minimă care se poate obține adunând elementele unui subșir
                                 de termeni consecutivi.
                             </p>
+                            <div class="example-box">
+                                <div class="example-header"><i data-lucide="lightbulb" class="icon-sm"></i> Exemplu
+                                </div>
+                                <div class="example-content">
+                                    <p><strong>Input:</strong> 2 -1 -4 3</p>
+                                    <p><strong>Output:</strong> -5</p>
+                                    <p class="explanation">Subșirul cu suma minimă este -1 -4.</p>
+                                </div>
+                            </div>
                         </div>
                         <div class="card-footer">
                             <span class="tag">Minim</span>
                             <span class="tag">Sumă</span>
+                            <button class="btn-secondary toggle-solution" aria-label="Vezi Soluția">Vezi Soluția <i
+                                    data-lucide="code"></i></button>
                         </div>
+                        <script type="text/plain" class="solution-template">
+#include <fstream>
+#include <iostream>
+using namespace std;
+
+int main() {
+    ifstream f("bac.txt");
+
+    long long x;
+    long long suma = 0;
+    long long minim = 1000000000000LL;
+
+    while (f >> x) {
+
+        suma = suma + x;
+
+        if (suma < minim)
+            minim = suma;
+
+        if (suma > 0)
+            suma = 0;
+    }
+
+    cout << minim;
+}
+                        </script>
                     </article>
 
                 </div>
@@ -286,6 +688,21 @@
             <p>&copy; 2026 InfoBac Prep. <br>Ba Cornele hai ca avem de tras glet</p>
         </div>
     </footer>
+
+    <!-- Code Modal -->
+    <div id="code-modal" class="modal" role="dialog" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Soluție</h3>
+                <button class="close-modal" aria-label="Închide">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <pre><code id="modal-code"></code></pre>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
     <script>
